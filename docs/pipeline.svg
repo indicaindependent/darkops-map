@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="140" viewBox="0 0 760 140" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="760" height="140" fill="#0a0e15"/>
+<g fill="#111827" stroke="#33465f" stroke-width="1.5">
+<rect x="20" y="40" width="150" height="60" rx="6"/><rect x="215" y="40" width="150" height="60" rx="6"/><rect x="410" y="40" width="150" height="60" rx="6"/><rect x="605" y="40" width="135" height="60" rx="6"/></g>
+<g fill="#e6edf5" text-anchor="middle">
+<text x="95" y="66">Natural Earth</text><text x="95" y="84" fill="#a3b4c4">GeoJSON, pinned</text>
+<text x="290" y="66">build_tiles.py</text><text x="290" y="84" fill="#a3b4c4">clip, simplify, encode</text>
+<text x="485" y="66">darkops.pmtiles</text><text x="485" y="84" fill="#a3b4c4">one static file</text>
+<text x="672" y="66">MapLibre</text><text x="672" y="84" fill="#a3b4c4">+ Dark Ops style</text></g>
+<g stroke="#38bdf8" stroke-width="2" fill="#38bdf8">
+<line x1="170" y1="70" x2="207" y2="70"/><polygon points="207,65 215,70 207,75"/>
+<line x1="365" y1="70" x2="402" y2="70"/><polygon points="402,65 410,70 402,75"/>
+<line x1="560" y1="70" x2="597" y2="70"/><polygon points="597,65 605,70 597,75"/></g>
+</svg>

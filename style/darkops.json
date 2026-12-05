@@ -1,0 +1,193 @@
+{
+ "version": 8,
+ "name": "Dark Ops",
+ "metadata": {
+  "license": "CC0-1.0",
+  "data": "Made with Natural Earth (public domain)"
+ },
+ "glyphs": "fonts/{fontstack}/{range}.pbf",
+ "sources": {
+  "darkops": {
+   "type": "vector",
+   "url": "pmtiles://dist/darkops.pmtiles",
+   "attribution": "Made with Natural Earth"
+  }
+ },
+ "layers": [
+  {
+   "id": "ocean",
+   "type": "background",
+   "paint": {
+    "background-color": "#0a0e15"
+   }
+  },
+  {
+   "id": "land",
+   "type": "fill",
+   "source": "darkops",
+   "source-layer": "countries",
+   "paint": {
+    "fill-color": "#111827"
+   }
+  },
+  {
+   "id": "lakes",
+   "type": "fill",
+   "source": "darkops",
+   "source-layer": "lakes",
+   "paint": {
+    "fill-color": "#0a0e15"
+   }
+  },
+  {
+   "id": "rivers",
+   "type": "line",
+   "source": "darkops",
+   "source-layer": "rivers",
+   "minzoom": 3,
+   "paint": {
+    "line-color": "#1b2a3d",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     3,
+     0.4,
+     7,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "admin1",
+   "type": "line",
+   "source": "darkops",
+   "source-layer": "admin1_lines",
+   "minzoom": 4,
+   "paint": {
+    "line-color": "#223146",
+    "line-width": 0.6,
+    "line-dasharray": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "id": "country-borders",
+   "type": "line",
+   "source": "darkops",
+   "source-layer": "countries",
+   "paint": {
+    "line-color": "#33465f",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     0.4,
+     7,
+     1.4
+    ]
+   }
+  },
+  {
+   "id": "country-labels",
+   "type": "symbol",
+   "source": "darkops",
+   "source-layer": "countries",
+   "minzoom": 2,
+   "maxzoom": 6,
+   "layout": {
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "Noto Sans Medium"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2,
+     10,
+     5,
+     14
+    ],
+    "text-transform": "uppercase",
+    "text-letter-spacing": 0.12,
+    "text-max-width": 8
+   },
+   "paint": {
+    "text-color": "#8394a6",
+    "text-halo-color": "#0a0e15",
+    "text-halo-width": 1.2
+   }
+  },
+  {
+   "id": "place-dots",
+   "type": "circle",
+   "source": "darkops",
+   "source-layer": "places",
+   "minzoom": 3,
+   "paint": {
+    "circle-radius": 2,
+    "circle-color": "#a3b4c4",
+    "circle-stroke-color": "#0a0e15",
+    "circle-stroke-width": 1
+   }
+  },
+  {
+   "id": "places",
+   "type": "symbol",
+   "source": "darkops",
+   "source-layer": "places",
+   "minzoom": 3,
+   "layout": {
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "Noto Sans Regular"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     3,
+     10,
+     7,
+     13
+    ],
+    "text-anchor": "left",
+    "text-offset": [
+     0.5,
+     0
+    ]
+   },
+   "paint": {
+    "text-color": "#a3b4c4",
+    "text-halo-color": "#0a0e15",
+    "text-halo-width": 1.2
+   }
+  }
+ ]
+}
