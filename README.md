@@ -20,6 +20,13 @@ billing later.
 Layers: countries (fill, borders and labels), lakes, rivers, first-level administrative lines, and
 populated places.
 
+## v0.2: city detail for two theatres
+
+Zoom 8 to 13 from OpenStreetMap for Ukraine (including Crimea) and for Israel, Gaza, Lebanon and Syria,
+in five extra files in `dist/`. Each is under 35 MB. Style: `style/darkops-v02.json`. Demo: `demo/v02.html`.
+Elsewhere the map stays Natural Earth only. Build scripts and the label rules are in `build/v02/` (MIT);
+sources and data notes are in `ATTRIBUTION.md`.
+
 ## Borders: an editorial choice, stated openly
 
 The country layer uses Natural Earth's **Ukraine point-of-view** file
