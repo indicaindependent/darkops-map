@@ -1,0 +1,104 @@
+{
+ "sudan": {
+  "extracts": [
+   "africa/sudan",
+   "africa/south-sudan"
+  ],
+  "countries": [
+   "Sudan",
+   "S. Sudan"
+  ],
+  "bounds": [
+   21.8094,
+   3.4902,
+   38.6039,
+   22.227
+  ]
+ },
+ "horn": {
+  "extracts": [
+   "asia/yemen",
+   "africa/somalia",
+   "africa/ethiopia",
+   "africa/eritrea",
+   "africa/djibouti"
+  ],
+  "countries": [
+   "Yemen",
+   "Somalia",
+   "Ethiopia",
+   "Eritrea",
+   "Djibouti"
+  ],
+  "bounds": [
+   32.9898,
+   -1.6963,
+   54.5403,
+   18.9956
+  ]
+ },
+ "myanmar": {
+  "extracts": [
+   "asia/myanmar"
+  ],
+  "countries": [
+   "Myanmar"
+  ],
+  "bounds": [
+   92.175,
+   9.7907,
+   101.1739,
+   28.5385
+  ]
+ },
+ "haiti": {
+  "extracts": [
+   "central-america/haiti-and-domrep"
+  ],
+  "countries": [
+   "Haiti",
+   "Dominican Rep."
+  ],
+  "bounds": [
+   -74.4892,
+   17.5456,
+   -68.3286,
+   20.0898
+  ]
+ },
+ "drc": {
+  "extracts": [
+   "africa/congo-democratic-republic"
+  ],
+  "countries": [
+   "Democratic Republic of the Congo"
+  ],
+  "bounds": [
+   12.2105,
+   -13.4584,
+   31.2804,
+   5.3753
+  ]
+ },
+ "russia-west": {
+  "extracts": [
+   "russia/central-fed-district",
+   "russia/south-fed-district"
+  ],
+  "countries": [
+   "Russia"
+  ],
+  "clip_box": [
+   30,
+   43,
+   48,
+   57.5
+  ],
+  "bounds": [
+   30.0,
+   43.0,
+   48.0,
+   57.5
+  ]
+ }
+}

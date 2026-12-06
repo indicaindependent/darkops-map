@@ -1,0 +1,123 @@
+schema_name: darkops-osm
+schema_description: Dark Ops detail layers (z8-13) from OpenStreetMap. Labels only from OSM name:en (horn theatre). No boundaries, no road numbers, no ferry names. Our own schema, MIT.
+attribution: '<a href="https://www.openstreetmap.org/copyright" target="_blank">Map data from OpenStreetMap</a>'
+args:
+  osm_path: data/horn-en.osm.pbf
+  minzoom: 8
+  maxzoom: 13
+sources:
+  osm:
+    type: osm
+    local_path: '${ args.osm_path }'
+  ocean:
+    type: shapefile
+    local_path: ../data/water-polygons-split-4326.zip
+layers:
+  - id: water
+    features:
+      - source: ocean
+        geometry: polygon
+      - source: osm
+        geometry: polygon
+        include_when:
+          natural: water
+          waterway: riverbank
+          landuse: reservoir
+  - id: waterway
+    features:
+      - source: osm
+        geometry: line
+        min_zoom: 8
+        include_when:
+          waterway: river
+        attributes:
+          - key: class
+            tag_value: waterway
+          - key: name
+            tag_value: dk_name
+            min_zoom: 10
+      - source: osm
+        geometry: line
+        min_zoom: 11
+        include_when:
+          waterway: canal
+        attributes:
+          - key: class
+            tag_value: waterway
+  - id: urban
+    features:
+      - source: osm
+        geometry: polygon
+        min_zoom: 10
+        include_when:
+          landuse: residential
+  - id: road
+    features:
+      - source: osm
+        geometry: line
+        min_zoom: 8
+        include_when:
+          highway: [motorway, trunk]
+        attributes: &roadattrs
+          - key: class
+            tag_value: highway
+          - key: name
+            tag_value: dk_name
+            min_zoom: 12
+      - source: osm
+        geometry: line
+        min_zoom: 9
+        include_when:
+          highway: primary
+        attributes: *roadattrs
+      - source: osm
+        geometry: line
+        min_zoom: 10
+        include_when:
+          highway: secondary
+        attributes: *roadattrs
+      - source: osm
+        geometry: line
+        min_zoom: 11
+        include_when:
+          highway: tertiary
+        attributes: *roadattrs
+      - source: osm
+        geometry: line
+        min_zoom: 13
+        include_when:
+          highway: [residential, unclassified]
+        attributes: *roadattrs
+  - id: rail
+    features:
+      - source: osm
+        geometry: line
+        min_zoom: 10
+        include_when:
+          railway: rail
+        exclude_when:
+          service: __any__
+  - id: place
+    features:
+      - source: osm
+        geometry: point
+        min_zoom: 8
+        include_when:
+          place: city
+        attributes: &placeattrs
+          - key: class
+            tag_value: place
+          - key: name
+            tag_value: dk_name
+      - source: osm
+        geometry: point
+        min_zoom: 9
+        include_when:
+          place: town
+        attributes: *placeattrs
+      - source: osm
+        geometry: point
+        min_zoom: 11
+        include_when:
+          place: village
+        attributes: *placeattrs

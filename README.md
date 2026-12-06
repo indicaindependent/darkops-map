@@ -27,6 +27,15 @@ in five extra files in `dist/`. Each is under 35 MB. Style: `style/darkops-v02.j
 Elsewhere the map stays Natural Earth only. Build scripts and the label rules are in `build/v02/` (MIT);
 sources and data notes are in `ATTRIBUTION.md`.
 
+## v0.3: city detail for eight more theatres (demo for review)
+
+Adds OpenStreetMap city detail (zoom 8 to 13) for the Gulf (Iran, Iraq, the GCC states), Haiti, Sudan and South Sudan,
+the Horn of Africa and Yemen, Myanmar, DR Congo, and western Russia (border regions and Moscow only).
+Style: `style/darkops-v03.json`. Demo: `demo/v03.html`. Every file in `dist/` is under 100 MB.
+Labels: OSM `name:en`; where that is missing, the local `name` verbatim only if it is already in the Latin alphabet.
+No transliteration and no renames. A script gate rejects any label containing Cyrillic, Arabic, Hebrew, Burmese or
+Ge'ez letters. Build scripts: `build/v03/` (MIT). This is a review build; it is not WarHeatMap's main map.
+
 ## Borders: an editorial choice, stated openly
 
 The country layer uses Natural Earth's **Ukraine point-of-view** file

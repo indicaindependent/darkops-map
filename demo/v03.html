@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Ops map v0.3</title>
+<link rel="stylesheet" href="../vendor/maplibre-gl.css">
+<style>html,body,#map{margin:0;height:100%;background:#0a0e15}</style>
+</head>
+<body>
+<div id="map"></div>
+<script src="../vendor/maplibre-gl.js"></script>
+<script src="../vendor/pmtiles.js"></script>
+<script>
+  // Tiles, style, fonts and libraries all come from this repository. No keys, no third-party map service.
+  // Optional view: ?lng=&lat=&z=
+  const root = new URL('..', location.href).href;
+  const q = new URLSearchParams(location.search);
+  const center = [parseFloat(q.get('lng') || '33.5'), parseFloat(q.get('lat') || '42.0')];
+  const zoom = parseFloat(q.get('z') || '4.2');
+  const protocol = new pmtiles.Protocol();
+  maplibregl.addProtocol('pmtiles', protocol.tile);
+  fetch(root + 'style/darkops-v03.json').then(r => r.json()).then(style => {
+    style.glyphs = root + 'fonts/{fontstack}/{range}.pbf';
+    for (const [k, s] of Object.entries(style.sources)) {
+      if (s.type === 'vector' && s.url.startsWith('pmtiles://')) s.url = 'pmtiles://' + root + s.url.slice('pmtiles://'.length);
+    }
+    window.map = new maplibregl.Map({container: 'map', style, center, zoom, maxZoom: 16, attributionControl: {compact: false}});
+  });
+</script>
+</body>
+</html>
