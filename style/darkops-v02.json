@@ -1717,44 +1717,6 @@
    }
   },
   {
-   "id": "country-labels",
-   "type": "symbol",
-   "source": "darkops",
-   "source-layer": "countries",
-   "minzoom": 2,
-   "maxzoom": 6,
-   "layout": {
-    "text-field": [
-     "get",
-     "name"
-    ],
-    "text-font": [
-     "Noto Sans Medium"
-    ],
-    "text-size": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     2,
-     10,
-     5,
-     14
-    ],
-    "text-transform": "uppercase",
-    "text-letter-spacing": 0.12,
-    "text-max-width": 8
-   },
-   "paint": {
-    "text-color": "#8394a6",
-    "text-halo-color": "#0a0e15",
-    "text-halo-width": 1.2
-   }
-  },
-  {
    "id": "place-dots",
    "type": "circle",
    "source": "darkops",
@@ -1807,6 +1769,58 @@
     "text-halo-width": 1.2
    },
    "maxzoom": 8
+  },
+  {
+   "id": "country-labels",
+   "type": "symbol",
+   "source": "darkops",
+   "source-layer": "country_labels",
+   "minzoom": 2,
+   "maxzoom": 6,
+   "layout": {
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "Noto Sans Medium"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2,
+     10,
+     5,
+     14
+    ],
+    "text-transform": "uppercase",
+    "text-letter-spacing": 0.12,
+    "text-max-width": 8,
+    "symbol-sort-key": [
+     "get",
+     "min_label"
+    ]
+   },
+   "paint": {
+    "text-color": "#8394a6",
+    "text-halo-color": "#0a0e15",
+    "text-halo-width": 1.2
+   },
+   "filter": [
+    "<=",
+    [
+     "get",
+     "min_label"
+    ],
+    [
+     "zoom"
+    ]
+   ]
   },
   {
    "id": "osm-road-label-uabase",
