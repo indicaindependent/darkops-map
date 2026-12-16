@@ -24,3 +24,7 @@
 - Labels in Israel, Gaza, Lebanon and Syria are OSM `name:en` only: no fallback, no transliteration, no renaming. Where OSM has no English name, there is no label. Coverage at build time: places 97.8 / 99.9 / 93.4 %, streets 88.4 / 75.8 / 55.4 % (Israel-Palestine / Lebanon / Syria).
 - OSM in Gaza and parts of Lebanon and Syria may still show streets and buildings as they were before the current wars.
 - No OpenStreetMap boundaries are drawn anywhere. All border lines come from Natural Earth's Ukraine point-of-view file.
+
+## Showing credits in other viewers
+
+Each OpenStreetMap-derived source in the v0.2 and v0.3 styles carries the same "Map data from OpenStreetMap" credit (5 sources in v0.2, 21 in v0.3), and both Natural Earth sources carry "Made with Natural Earth". This is deliberate: the credit must show wherever that data is drawn, and which source is on screen depends on where you are zoomed. MapLibre's own credit box removes the duplicates. If you use another viewer (for example a Leaflet bridge), remove duplicate credit strings before you show them, and keep one of each. Do not drop a credit entirely.
