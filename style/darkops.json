@@ -103,9 +103,10 @@
    "id": "country-labels",
    "type": "symbol",
    "source": "darkops",
-   "source-layer": "countries",
+   "source-layer": "country_labels",
    "minzoom": 2,
    "maxzoom": 6,
+   "filter": ["<=", ["get", "min_label"], ["zoom"]],
    "layout": {
     "text-field": [
      "get",
@@ -129,7 +130,8 @@
     ],
     "text-transform": "uppercase",
     "text-letter-spacing": 0.12,
-    "text-max-width": 8
+    "text-max-width": 8,
+    "symbol-sort-key": ["get", "min_label"]
    },
    "paint": {
     "text-color": "#8394a6",

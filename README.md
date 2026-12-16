@@ -67,7 +67,11 @@ const protocol = new pmtiles.Protocol();
 maplibregl.addProtocol('pmtiles', protocol.tile);
 const style = await (await fetch(ROOT + 'style/darkops.json')).json();
 style.glyphs = ROOT + 'fonts/{fontstack}/{range}.pbf';
-style.sources.darkops.url = 'pmtiles://' + ROOT + 'dist/darkops.pmtiles';
+// Every pmtiles source uses a relative URL. Rewrite all of them, not just darkops:
+// the v0.2 and v0.3 styles have many more (ukraine-base, levant-detail, ...).
+for (const s of Object.values(style.sources))
+  if (s.url?.startsWith('pmtiles://') && !s.url.startsWith('pmtiles://http'))
+    s.url = 'pmtiles://' + ROOT + s.url.slice('pmtiles://'.length);
 new maplibregl.Map({ container: 'map', style, center: [31.2, 48.4], zoom: 4 });
 ```
 
